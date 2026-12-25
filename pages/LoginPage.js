@@ -16,10 +16,7 @@ class LoginPage {
   }
 
   async navigateToLoginPage() {
-    await this.page.goto('https://www.saucedemo.com/', {
-        waitUntil: 'domcontentloaded',
-        timeout: 30000
-    });
+    await this.page.goto('https://www.saucedemo.com/');
   }
 
   async login(username, password) {
