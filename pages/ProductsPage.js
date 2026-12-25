@@ -43,6 +43,15 @@ class ProductsPage {
         return productName;
     }
 
+    async addProductToCart(productName) {
+
+    const product = this.inventoryItems.filter({
+        hasText: productName
+    });
+
+    await product.locator('button').click();
+}
+
 }
 
 export default ProductsPage;
