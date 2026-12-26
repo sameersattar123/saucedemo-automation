@@ -1,3 +1,4 @@
+
 // @ts-check
 import { test, expect } from "@playwright/test";
 import LoginPage from "../pages/LoginPage.js";
@@ -14,7 +15,10 @@ test.describe("SauceDemo - Login Test Suite", () => {
 
   // LOGIN_01: Standard user login
   test("LOGIN_01 - Login with standard user", async ({ page }) => {
-    await loginPage.login(users.standardUser.username, users.standardUser.password);
+    await loginPage.login(
+      users.standardUser.username,
+      users.standardUser.password
+    );
 
     await expect(page).toHaveURL(/inventory.html/);
     await expect(loginPage.pageTitle).toHaveText("Products");
@@ -22,10 +26,13 @@ test.describe("SauceDemo - Login Test Suite", () => {
 
   // LOGIN_02: Locked out user
   test("LOGIN_02 - Login with locked out user", async () => {
-    await loginPage.login(users.lockedUser.username, users.lockedUser.password);
+    await loginPage.login(
+      users.lockedUser.username,
+      users.lockedUser.password
+    );
 
     await expect(loginPage.errorMessage).toContainText(
-      "Sorry, this user has been locked out",
+      "Sorry, this user has been locked out"
     );
   });
 
@@ -35,7 +42,10 @@ test.describe("SauceDemo - Login Test Suite", () => {
       await loginPage.login(user.username, user.password);
 
       await expect(page).toHaveURL(/inventory.html/);
-      await expect(loginPage.pageTitle).toHaveText("Products");
+
+      await expect(loginPage.pageTitle).toHaveText("Products", {
+        timeout: 15000
+      });
     });
   }
 
@@ -43,11 +53,11 @@ test.describe("SauceDemo - Login Test Suite", () => {
   test("LOGIN_07 - Login with invalid credentials", async () => {
     await loginPage.login(
       users.invalidUser.username,
-      users.invalidUser.password,
+      users.invalidUser.password
     );
 
     await expect(loginPage.errorMessage).toContainText(
-      "Username and password do not match",
+      "Username and password do not match"
     );
   });
 });

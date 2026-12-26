@@ -3,7 +3,6 @@ import LoginPage from '../pages/LoginPage.js';
 import ProductsPage from '../pages/ProductsPage.js';
 import users from "../test-data/users.json";
 
-
 test.describe('SauceDemo - Products Test Suite', () => {
 
     /** @type {LoginPage} */
@@ -20,9 +19,21 @@ test.describe('SauceDemo - Products Test Suite', () => {
         // Login before every product test
         await loginPage.navigateToLoginPage();
 
-        await loginPage.login(users.standardUser.username, users.standardUser.password);
+        await loginPage.login(
+            users.standardUser.username,
+            users.standardUser.password
+        );
 
+        // Wait for Products page to load
         await expect(page).toHaveURL(/inventory.html/);
+
+        await expect(productsPage.pageTitle).toHaveText('Products', {
+            timeout: 15000
+        });
+
+        await expect(productsPage.inventoryItems.first()).toBeVisible({
+            timeout: 15000
+        });
 
     });
 

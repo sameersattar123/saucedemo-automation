@@ -11,13 +11,15 @@ class ProductsPage {
         this.productPrices = page.locator('.inventory_item_price');
         this.sortDropdown = page.locator('[data-test="product-sort-container"]');
 
-        // Product details
-        this.productDetailName = page.locator('[data-test="inventory-item-name"]');
-        this.productDetailPrice = page.locator('[data-test="inventory-item-price"]');
-        this.productDetailDescription = page.locator('[data-test="inventory-item-desc"]');
+        // Product Details Locators
+        this.productDetailName = page.locator('.inventory_details_name');
+        this.productDetailPrice = page.locator('.inventory_details_price');
+        this.productDetailDescription = page.locator('.inventory_details_desc');
+
     }
 
     async getProductCount() {
+        await this.inventoryItems.first().waitFor({ state: 'visible' });
         return await this.inventoryItems.count();
     }
 
@@ -36,21 +38,27 @@ class ProductsPage {
     }
 
     async openFirstProduct() {
-        const productName = await this.productNames.first().textContent();
+        const firstProduct = this.productNames.first();
 
-        await this.productNames.first().click();
+        await firstProduct.waitFor({ state: 'visible' });
+
+        const productName = (await firstProduct.textContent()).trim();
+
+        await firstProduct.click();
+
+        await this.productDetailName.waitFor({ state: 'visible' });
 
         return productName;
     }
 
     async addProductToCart(productName) {
 
-    const product = this.inventoryItems.filter({
-        hasText: productName
-    });
+        const product = this.inventoryItems.filter({
+            hasText: productName
+        });
 
-    await product.locator('button').click();
-}
+        await product.locator('button').click();
+    }
 
 }
 
