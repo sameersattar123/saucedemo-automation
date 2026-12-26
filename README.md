@@ -4,7 +4,7 @@
 
 This project contains an end-to-end test automation framework for [SauceDemo](https://www.saucedemo.com/), developed using **Playwright** and **JavaScript**.
 
-The purpose of this project is to automate the main application workflows, including Login, Products, Cart, and Checkout, while following automation best practices such as Page Object Model (POM), reusable methods, test data management, assertions, and HTML reporting.
+The framework automates key e-commerce application workflows, including Login, Products, Cart, and Checkout, following automation best practices such as Page Object Model (POM), reusable methods, test data management, assertions, and HTML reporting.
 
 ## Tech Stack
 
@@ -12,14 +12,19 @@ The purpose of this project is to automate the main application workflows, inclu
 - **Programming Language:** JavaScript
 - **Test Runner:** Playwright Test
 - **Design Pattern:** Page Object Model (POM)
-- **Browser:** Chromium
+- **Browser:** Chromium (Desktop Chrome)
 - **Reporting:** Playwright HTML Reporter
 - **Version Control:** Git and GitHub
+- **CI/CD:** GitHub Actions
 
 ## Project Structure
 
 ```text
 saucedemo-automation/
+│
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
 │
 ├── pages/
 │   ├── LoginPage.js
@@ -36,6 +41,8 @@ saucedemo-automation/
 ├── test-data/
 │   └── users.json
 │
+├── utils/
+│
 ├── playwright.config.js
 ├── package.json
 ├── package-lock.json
@@ -48,34 +55,34 @@ saucedemo-automation/
 ### 1. Login Module
 
 - Verify successful login with valid credentials.
-- Verify login validation with invalid credentials.
-- Verify login validation with empty fields.
+- Verify login with invalid credentials.
 - Verify locked-out user behavior.
 - Verify navigation to the Products page after successful login.
+- Verify login functionality with different valid user accounts.
 
 ### 2. Products Module
 
 - Verify Products page is displayed after login.
-- Verify product names and prices.
-- Verify adding products to the cart.
-- Verify removing products from the cart.
-- Verify product sorting functionality.
-- Verify shopping cart badge updates correctly.
+- Verify total number of products.
+- Verify product sorting by name (A–Z).
+- Verify product sorting by price (Low to High).
+- Verify product sorting by price (High to Low).
+- Verify product details page, including product name, price, and description.
 
 ### 3. Cart Module
 
 - Verify navigation to the shopping cart.
-- Verify added products are displayed in the cart.
-- Verify product names and prices.
+- Verify adding a single product to the cart.
+- Verify adding multiple products to the cart.
+- Verify product names and prices in the cart.
 - Verify removing products from the cart.
 - Verify Continue Shopping functionality.
-- Verify navigation to Checkout.
+- Verify empty cart behavior.
 
 ### 4. Checkout Module
 
 - Verify Checkout Information page.
 - Verify validation when all customer information fields are empty.
-- Verify First Name validation.
 - Verify Last Name validation.
 - Verify Postal Code validation.
 - Verify successful submission of customer information.
@@ -86,19 +93,17 @@ saucedemo-automation/
 - Verify order confirmation message.
 - Verify Back Home functionality.
 
-*Note: The scenarios above describe the intended coverage. Actual execution results should be verified against the implemented test cases.*
-
 ## Framework Design
 
 ### Page Object Model (POM)
 
 The framework follows the Page Object Model design pattern.
 
-Each application module has a separate page class containing its locators and reusable actions.
+Each application module has a separate page class containing its locators and reusable methods.
 
-Benefits:
+**Benefits:**
 - Improved code reusability.
-- Easier maintenance.
+- Easier test maintenance.
 - Separation of test logic and page interactions.
 - Reduced code duplication.
 
@@ -106,13 +111,13 @@ Benefits:
 
 Test data is maintained separately in JSON files under the `test-data` directory.
 
-This approach keeps test data separate from test scripts and makes it easier to maintain and update credentials.
+This approach separates test data from test scripts and makes credentials and other test inputs easier to maintain.
 
 ### Assertions and Locators
 
 - Playwright locators are used to interact with application elements.
 - Assertions validate expected application behavior.
-- Playwright's auto-waiting mechanism is used to handle element synchronization.
+- Playwright's auto-waiting mechanism handles element synchronization.
 - Explicit waits are avoided unless necessary.
 
 ## Prerequisites
@@ -144,10 +149,10 @@ cd saucedemo-automation
 npm install
 ```
 
-### 4. Install Playwright browsers
+### 4. Install Chromium
 
 ```bash
-npx playwright install
+npx playwright install chromium
 ```
 
 ## Running Tests
@@ -167,30 +172,30 @@ npx playwright test --project=chromium
 ### Run tests in headed mode
 
 ```bash
-npx playwright test --project=chromium --headed
+npx playwright test --headed
 ```
 
 ### Run a specific module
 
-Login:
+**Login:**
 
 ```bash
 npx playwright test tests/login.spec.js
 ```
 
-Products:
+**Products:**
 
 ```bash
 npx playwright test tests/products.spec.js
 ```
 
-Cart:
+**Cart:**
 
 ```bash
 npx playwright test tests/cart.spec.js
 ```
 
-Checkout:
+**Checkout:**
 
 ```bash
 npx playwright test tests/checkout.spec.js
@@ -199,7 +204,7 @@ npx playwright test tests/checkout.spec.js
 ### Debug tests
 
 ```bash
-npx playwright test --project=chromium --headed --debug
+npx playwright test --headed --debug
 ```
 
 ## Test Reporting
@@ -213,15 +218,24 @@ npx playwright show-report
 ```
 
 The report provides:
+
 - Passed test cases.
 - Failed test cases.
 - Execution details.
 - Error information.
 - Test duration.
 
+## Continuous Integration (CI/CD)
+
+GitHub Actions is used to execute automated tests as part of the CI workflow.
+
+The workflow installs the required dependencies, sets up Chromium, and executes the Playwright test suite.
+
+This helps validate application workflows automatically through CI.
+
 ## Application Under Test
 
-**Website:** https://www.saucedemo.com/
+**Website:** [https://www.saucedemo.com/](https://www.saucedemo.com/)
 
 SauceDemo is a sample e-commerce application used for practicing and demonstrating web application testing and automation.
 
@@ -231,7 +245,7 @@ SauceDemo is a sample e-commerce application used for practicing and demonstrati
 
 QA Engineer | Software Quality Assurance
 
-**Skills demonstrated:** Manual Testing, Playwright Automation, JavaScript, Page Object Model, Test Case Design, and End-to-End Testing.
+**Skills Demonstrated:** Manual Testing, Playwright Automation, JavaScript, Page Object Model, Test Case Design, End-to-End Testing, and CI/CD.
 
 ---
 
